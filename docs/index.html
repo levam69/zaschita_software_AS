@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Презентация пяти практических работ по защите программного обеспечения автоматизированных систем.">
+  <title>Защита программного обеспечения — учебная презентация</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="deck.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#overview" aria-label="К началу презентации"><span class="mark" aria-hidden="true">∷</span> Защита ПО АС</a>
+    <a class="repo" href="https://github.com/levam69/zaschita_software_AS">Репозиторий</a>
+  </header>
+  <div class="shell">
+    <nav class="tabs" aria-label="Разделы презентации">
+      <a href="#overview">Обзор</a><a href="#git">Git</a><a href="#gitlab">GitLab</a><a href="#api">FastAPI</a><a href="#brokers">Брокеры</a><a href="#qa">QA</a><a href="#evidence">Материалы</a>
+    </nav>
+    <main id="deck">
+      <section id="overview" class="slide active" aria-labelledby="overview-title">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">Учебные работы</p>
+            <h1 id="overview-title">Защита<br>программного<br>обеспечения<span>.</span></h1>
+            <p class="lede">Пять практических работ об истории кода, сервисах и проверке качества.</p>
+            <a class="button primary" href="#git">Начать презентацию</a>
+          </div>
+          <div class="overview-grid" aria-label="Темы работ">
+            <a href="#git"><span>01</span><strong>Git</strong><small>Ветки и слияния</small></a>
+            <a href="#gitlab"><span>02</span><strong>GitLab</strong><small>Runner и CI</small></a>
+            <a href="#api"><span>03</span><strong>FastAPI</strong><small>REST и JWT</small></a>
+            <a href="#brokers"><span>04</span><strong>Брокеры</strong><small>Kafka и RabbitMQ</small></a>
+            <a href="#qa"><span>05</span><strong>QA</strong><small>Тесты и покрытие</small></a>
+          </div>
+        </div>
+      </section>
+      <section id="git" class="slide" aria-labelledby="git-title">
+        <p class="eyebrow">Практическая работа 01</p>
+        <h2 id="git-title">История проекта в Git</h2>
+        <p class="lede">Три ветки показывают, как добавлять функциональность, разрешать конфликт и явно фиксировать слияние.</p>
+        <div class="split">
+          <ol class="steps">
+            <li><code>feature/add_greeting</code><span>В приветствии появился параметр имени.</span></li>
+            <li><code>hotfix/readme_update</code><span>Конфликт заголовков README разрешён в пользу версии 2.0.</span></li>
+            <li><code>feature/config</code><span>Язык и отладка вынесены в конфиг. Слияние зафиксировано через <code>--no-ff</code>.</span></li>
+          </ol>
+          <div class="panel dark">
+            <p class="eyebrow">Локальный результат</p>
+            <pre><code>$ python main.py
+Hello, Student!</code></pre>
+            <p>История слияний сохранена в комплекте работы.</p>
+          </div>
+        </div>
+        <p class="links"><a href="https://github.com/levam69/zaschita_software_AS/blob/main/01-git/README.md">Отчёт</a><a href="https://github.com/levam69/zaschita_software_AS/blob/main/01-git/git-log.txt">Журнал Git</a></p>
+      </section>
+      <section id="gitlab" class="slide" aria-labelledby="gitlab-title">
+        <p class="eyebrow">Практическая работа 02</p>
+        <h2 id="gitlab-title">GitLab и Runner</h2>
+        <p class="lede">Учебный проект связывает репозиторий, задание CI и окружение его выполнения.</p>
+        <ol class="flow" aria-label="Последовательность выполнения CI">
+          <li><strong>Репозиторий</strong><span>Тестовый файл и ветка README</span></li>
+          <li><strong><code>job1</code></strong><span>Этап <code>test</code></span></li>
+          <li><strong>Runner</strong><span>Тег <code>linux</code>, образ Alpine</span></li>
+        </ol>
+        <p class="status">Проект и Git-история проверены локально. Статус задания на GitLab ещё не подтверждён.</p>
+        <p class="links"><a href="https://github.com/levam69/zaschita_software_AS/blob/main/02-gitlab/README.md">Отчёт</a><a href="https://github.com/levam69/zaschita_software_AS/blob/main/02-gitlab/.gitlab-ci.yml">Конфигурация CI</a></p>
+      </section>
+      <section id="api" class="slide" aria-labelledby="api-title">
+        <p class="eyebrow">Практическая работа 03</p>
+        <h2 id="api-title">Пользователи и уведомления</h2>
+        <p class="lede">FastAPI обслуживает CRUD и фильтрацию по возрасту. JWT защищает изменение и удаление записей.</p>
+        <dl class="observations">
+          <div><dt>201 / 200</dt><dd>Пользователь создан. Notification Service принял запрос.</dd></div>
+          <div><dt>401</dt><dd>Запрос изменения без токена отклонён.</dd></div>
+          <div><dt>404</dt><dd>Повторное удаление не нашло запись.</dd></div>
+          <div><dt>502</dt><dd>Возврат ошибки проверен на подставном ответе API постов.</dd></div>
+        </dl>
+        <p class="status">При выключенном Notification Service создание пользователя продолжало возвращать 201.</p>
+        <p class="links"><a href="https://github.com/levam69/zaschita_software_AS/blob/main/03-fastapi/README.md">Отчёт</a><a href="https://github.com/levam69/zaschita_software_AS/blob/main/03-fastapi/lab.postman_collection.json">Коллекция Postman</a></p>
+      </section>
+      <section id="brokers" class="slide" aria-labelledby="brokers-title">
+        <p class="eyebrow">Практическая работа 04</p>
+        <h2 id="brokers-title">Маршрут сообщения</h2>
+        <p class="lede">Два режима используют одни HTTP-сервисы и разные брокеры. Consumer обрабатывает сообщения параллельно.</p>
+        <div class="routes" aria-label="Два маршрута доставки">
+          <div><span>Kafka</span><ol><li>Producer</li><li>HAProxy</li><li>Kafka</li><li>Consumer</li></ol></div>
+          <div><span>RabbitMQ</span><ol><li>Producer</li><li>RabbitMQ</li><li>Consumer</li></ol></div>
+        </div>
+        <p class="status">Локально проверены обработчики и ответ 503 при ошибке публикации. Реальная доставка и замеры на брокерах остаются для стенда.</p>
+        <p class="links"><a href="https://github.com/levam69/zaschita_software_AS/blob/main/04-brokers/README.md">Отчёт</a><a href="https://github.com/levam69/zaschita_software_AS/blob/main/04-brokers/benchmark.py">Сценарий замера</a></p>
+      </section>
+      <section id="qa" class="slide" aria-labelledby="qa-title">
+        <p class="eyebrow">Практическая работа 05</p>
+        <h2 id="qa-title">Автоматический контроль качества</h2>
+        <p class="lede">Тесты проверяют операции с товарами, в том числе дубликаты и оба исхода удаления.</p>
+        <dl class="metrics">
+          <div><dt>9</dt><dd>тестов pytest прошли</dd></div>
+          <div><dt>29 из 29</dt><dd>строк приложения покрыты</dd></div>
+          <div><dt>7</dt><dd>проверок pre-commit прошли</dd></div>
+        </dl>
+        <p class="status">Black, isort и Flake8 прошли отдельные проверки. Результаты получены локально.</p>
+        <p class="links"><a href="https://github.com/levam69/zaschita_software_AS/blob/main/05-qa/README.md">Отчёт</a><a href="https://github.com/levam69/zaschita_software_AS/blob/main/05-qa/qa-results.txt">Журнал проверки</a></p>
+      </section>
+      <section id="evidence" class="slide" aria-labelledby="evidence-title">
+        <p class="eyebrow">Материалы для защиты</p>
+        <h2 id="evidence-title">Что приложить</h2>
+        <p class="lede">Сохраняй скриншоты и выгрузки своего стенда рядом с отчётом по соответствующей работе.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Папка в репозитории</th><th scope="col">Что положить</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>01-git/evidence/</code></th><td><code>git-graph.png</code> — граф коммитов и слияний. Текстовый журнал уже есть.</td></tr>
+              <tr><th scope="row"><code>02-gitlab/evidence/</code></th><td><code>runner-online.png</code>, <code>pipeline-passed.png</code>, <code>job1.txt</code> — Runner, результат CI и лог задания.</td></tr>
+              <tr><th scope="row"><code>03-fastapi/evidence/</code></th><td><code>swagger.png</code>, <code>postman-results.json</code> — маршруты API и результаты прогона коллекции.</td></tr>
+              <tr><th scope="row"><code>04-brokers/evidence/</code></th><td><code>kafka-topics.png</code>, <code>rabbitmq-queues.png</code>, <code>benchmark.txt</code> — топики, очереди и замеры двух режимов.</td></tr>
+              <tr><th scope="row"><code>05-qa/evidence/</code></th><td><code>coverage.png</code> — HTML-отчёт покрытия. Локальный текстовый отчёт уже есть.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="links"><a href="https://github.com/levam69/zaschita_software_AS/blob/main/%D0%9E%D0%A2%D0%A7%D0%95%D0%A2%D0%AB.md">Контрольные вопросы</a><a href="https://github.com/levam69/zaschita_software_AS/blob/main/sast/README.md">Приложение по SAST</a></p>
+      </section>
+    </main>
+    <footer class="controls" hidden>
+      <span class="counter" aria-live="polite"></span>
+      <div><button type="button" class="button" data-prev>Назад</button><button type="button" class="button primary" data-next>Далее</button></div>
+    </footer>
+  </div>
+</body>
+</html>
