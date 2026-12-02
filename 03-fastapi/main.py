@@ -142,3 +142,20 @@ async def delete_user(user_id: int):
     find_user(user_id)
     del users[user_id]
     return {"message": "User deleted"}
+
+
+@app.get("/users/{user_id}/posts")
+async def user_posts(user_id: int):
+    find_user(user_id)
+    url = os.getenv("POSTS_URL", "https://jsonplaceholder.typicode.com/posts")
+    try:
+        async with httpx.AsyncClient(timeout=5) as client:
+            response = await client.get(url, params={"userId": user_id})
+            response.raise_for_status()
+            return response.json()
+    except httpx.HTTPStatusError as exc:
+        raise HTTPException(502, "Posts service returned an error") from exc
+    except (httpx.RequestError, ValueError) as exc:
+        raise HTTPException(
+            502, "Posts service unavailable or invalid response"
+        ) from exc
