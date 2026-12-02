@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+cachedir: .pytest_cache
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-6.3.0, platformdirs-4.14.9
+collecting ... collected 9 items
+
+tests/test_main.py::test_root PASSED                                     [ 11%]
+tests/test_main.py::test_create_item[Laptop-999.99] PASSED               [ 22%]
+tests/test_main.py::test_create_item[Mouse-19.5] PASSED                  [ 33%]
+tests/test_main.py::test_create_duplicate_item PASSED                    [ 44%]
+tests/test_main.py::test_get_item PASSED                                 [ 55%]
+tests/test_main.py::test_get_non_existent_item PASSED                    [ 66%]
+tests/test_main.py::test_get_all_items PASSED                            [ 77%]
+tests/test_main.py::test_delete_item PASSED                              [ 88%]
+tests/test_main.py::test_delete_non_existent_item PASSED                 [100%]
+
+=============================== warnings summary ===============================
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name              Stmts   Miss  Cover   Missing
+-----------------------------------------------
+src/__init__.py       0      0   100%
+src/main.py          29      0   100%
+-----------------------------------------------
+TOTAL                29      0   100%
+========================= 9 passed, 1 warning in 0.77s =========================
+
+pre-commit run --all-files
+fix end of files ................................................ Passed
+check for added large files ...................................... Passed
+trim trailing whitespace ......................................... Passed
+check json ....................................................... Passed
+black ............................................................ Passed
+isort ............................................................ Passed
+flake8 ........................................................... Passed
