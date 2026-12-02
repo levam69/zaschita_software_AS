@@ -1,0 +1,4 @@
+# Website source is stored under GitHub Pages’ docs directory.
+docs/portfolio/*.html -linguist-documentation linguist-detectable
+docs/portfolio/*.css -linguist-documentation linguist-detectable
+docs/portfolio/*.js -linguist-documentation linguist-detectable
