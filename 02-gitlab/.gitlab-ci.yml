@@ -1,0 +1,7 @@
+stages: [test]
+job1:
+  stage: test
+  image: alpine:3.22
+  tags: [linux]
+  script:
+    - echo "CI/CD is working!"
