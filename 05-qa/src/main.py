@@ -33,3 +33,10 @@ async def get_item(name: str):
 @app.get("/items/")
 async def get_all_items() -> list[Item]:
     return list(items_db.values())
+
+
+@app.delete("/items/{name}", status_code=204)
+async def delete_item(name: str):
+    if name not in items_db:
+        raise HTTPException(404, "Item not found")
+    del items_db[name]

@@ -52,3 +52,17 @@ def test_get_all_items(client):
     response = client.get("/items/")
     assert response.status_code == 200
     assert response.json() == [ITEM]
+
+
+def test_delete_item(client):
+    assert client.post("/items/", json=ITEM).status_code == 201
+    response = client.delete("/items/Laptop")
+    assert response.status_code == 204
+    assert response.content == b""
+    assert client.get("/items/Laptop").status_code == 404
+
+
+def test_delete_non_existent_item(client):
+    response = client.delete("/items/Nonexistent")
+    assert response.status_code == 404
+    assert response.json() == {"detail": "Item not found"}
