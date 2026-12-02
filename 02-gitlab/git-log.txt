@@ -1,0 +1,18 @@
+Initialized empty Git repository in /workspace/scratch/17db6d5128d4/local-checks/test-project/.git/
+[main (root-commit) ac545be] Initial commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+[main 73d8b8f] feat: add hello.txt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 hello.txt
+[main dd40818] ci: add test pipeline
+ 1 file changed, 7 insertions(+)
+ create mode 100644 .gitlab-ci.yml
+Switched to a new branch 'feature/update-readme'
+[feature/update-readme c942c4e] docs: add About this project section
+ 1 file changed, 4 insertions(+)
+Switched to branch 'main'
+* c942c4e docs: add About this project section
+* dd40818 ci: add test pipeline
+* 73d8b8f feat: add hello.txt
+* ac545be Initial commit
