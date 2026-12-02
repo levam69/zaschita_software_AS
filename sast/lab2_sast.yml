@@ -1,0 +1,50 @@
+---
+- name: Подготовка лабораторной работы №2 SAST
+  hosts: lab_servers
+  become: true
+
+  tasks:
+    - name: Установить Docker
+      ansible.builtin.apt:
+        name: docker.io
+        state: present
+        update_cache: true
+
+    - name: Запустить Docker
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Создать папку лабораторной работы
+      ansible.builtin.file:
+        path: /opt/lab2-sast
+        state: directory
+        mode: "0755"
+
+    - name: Создать папку для отчетов
+      ansible.builtin.file:
+        path: /opt/lab2-sast/reports
+        state: directory
+        mode: "0755"
+
+    - name: Создать Dockerfile
+      ansible.builtin.copy:
+        dest: /opt/lab2-sast/Dockerfile
+        mode: "0644"
+        content: |
+          FROM python:3.10-slim
+
+          WORKDIR /app
+
+          RUN pip install --no-cache-dir \
+              bandit \
+              safety \
+              semgrep
+
+          CMD ["bash"]
+
+    - name: Собрать Docker-образ
+      ansible.builtin.command:
+        cmd: docker build -t lab2-sast .
+        chdir: /opt/lab2-sast

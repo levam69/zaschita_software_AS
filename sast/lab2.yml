@@ -1,0 +1,89 @@
+---
+- name: Подготовка среды для лабораторной работы №2 — SAST
+  hosts: lab_servers
+  become: true
+
+  vars:
+    lab_dir: /opt/lab2-sast
+    python_image: python:3.10-slim
+    semgrep_image: semgrep/semgrep:latest
+
+  tasks:
+    - name: Установить Docker
+      ansible.builtin.apt:
+        name:
+          - docker.io
+        state: present
+        update_cache: true
+
+    - name: Запустить и включить Docker
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Создать каталог лабораторной №2
+      ansible.builtin.file:
+        path: "{{ lab_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Создать Dockerfile
+      ansible.builtin.copy:
+        dest: "{{ lab_dir }}/Dockerfile"
+        mode: "0644"
+        content: |
+          FROM {{ python_image }}
+
+          WORKDIR /app
+
+          RUN pip install --no-cache-dir \
+              bandit \
+              safety \
+              pip-audit
+
+          CMD ["bash"]
+
+    - name: Собрать Docker-образ лабораторной №2
+      ansible.builtin.command:
+        cmd: docker build -t lab2-sast:latest .
+        chdir: "{{ lab_dir }}"
+      changed_when: true
+
+    - name: Скачать Docker-образ Semgrep
+      ansible.builtin.command:
+        cmd: docker pull {{ semgrep_image }}
+      changed_when: true
+
+    - name: Проверить Bandit
+      ansible.builtin.command:
+        cmd: docker run --rm lab2-sast:latest bandit --version
+      register: bandit_check
+      changed_when: false
+
+    - name: Проверить Safety
+      ansible.builtin.command:
+        cmd: docker run --rm lab2-sast:latest safety --version
+      register: safety_check
+      changed_when: false
+
+    - name: Проверить pip-audit
+      ansible.builtin.command:
+        cmd: docker run --rm lab2-sast:latest pip-audit --version
+      register: pip_audit_check
+      changed_when: false
+
+    - name: Проверить Semgrep
+      ansible.builtin.command:
+        cmd: docker run --rm {{ semgrep_image }} semgrep --version
+      register: semgrep_check
+      changed_when: false
+
+    - name: Показать результат
+      ansible.builtin.debug:
+        msg:
+          - "Лабораторная №2 готова"
+          - "{{ bandit_check.stdout }}"
+          - "{{ safety_check.stdout }}"
+          - "{{ pip_audit_check.stdout }}"
+          - "{{ semgrep_check.stdout }}"
