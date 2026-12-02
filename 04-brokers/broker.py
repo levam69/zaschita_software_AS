@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 from aiokafka import AIOKafkaConsumer, AIOKafkaProducer
 
 TOPICS = ("orders", "notifications", "errors")
-KAFKA = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
+KAFKA = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9093")
 BACKEND = "kafka"
 
 
