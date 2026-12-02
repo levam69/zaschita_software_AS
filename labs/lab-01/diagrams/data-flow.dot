@@ -1,0 +1,31 @@
+digraph DataFlow {
+ graph [rankdir=LR,bgcolor="white",pad=.25,nodesep=.45,ranksep=.95,fontname="DejaVu Sans"];
+ node [shape=box,style="rounded,filled",fillcolor="#eaf3ff",color="#557ba4",fontname="DejaVu Sans",fontsize=11];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#45668a",dir=both];
+ client [label="Клиент",fillcolor="#e8f4ec"];
+ gateway [label="1. API Gateway"];
+ auth [label="2. Auth"];
+ course [label="3. Course"];
+ payment [label="4. Payment"];
+ notification [label="5. Notification"];
+ registry [label="6. Service Registry",fillcolor="#f2eaff"];
+ postgres [label="D1 · PostgreSQL",shape=cylinder];
+ redis [label="D2 · Redis",shape=cylinder];
+ archive [label="D3 · SFTP-архив ЦОД",shape=cylinder,fillcolor="#fff3df"];
+ stripe [label="Stripe",fillcolor="#e8f4ec"];
+ sendgrid [label="SendGrid",fillcolor="#e8f4ec"];
+ client -> gateway [label="запрос / ответ"];
+ gateway -> auth [label="учётные данные / JWT"];
+ gateway -> course [label="запрос / материалы"];
+ gateway -> payment [label="оплата / статус"];
+ auth -> postgres [label="профиль / данные"];
+ course -> postgres [label="курс / изменения"];
+ auth -> redis [label="сессия / чтение"];
+ payment -> stripe [label="платёж / результат",color="#358052"];
+ payment -> notification [label="событие оплаты",dir=forward];
+ notification -> sendgrid [label="письмо / статус",color="#358052"];
+ course -> archive [label="запрос / файл",color="#a66c27"];
+ auth -> registry [label="регистрация Auth",dir=forward,color="#7b52ad"];
+ course -> registry [label="регистрация Course",dir=forward,color="#7b52ad"];
+ gateway -> registry [label="поиск / адрес",color="#7b52ad"];
+}

@@ -1,0 +1,26 @@
+digraph Deployment {
+ graph [rankdir=TB,bgcolor="white",pad=.25,nodesep=.42,ranksep=.58,fontname="DejaVu Sans",compound=true];
+ node [shape=box,style="rounded,filled",fillcolor="#eaf3ff",color="#557ba4",fontname="DejaVu Sans",fontsize=11];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#45668a"];
+ client [label="Браузер / мобильное приложение",fillcolor="#e8f4ec"];
+ stripe [label="Stripe",fillcolor="#e8f4ec"];
+ sendgrid [label="SendGrid",fillcolor="#e8f4ec"];
+ subgraph cluster_cloud {
+  label="AWS · приватный контур Kubernetes"; color="#92b1d1"; style=rounded;
+  lb [label="Балансировщик"]; gw [label="API Gateway"];
+  subgraph cluster_a {label="Зона доступности A";color="#b6cee6";authA [label="Pod Auth A"];courseA [label="Pod Course A"];}
+  subgraph cluster_b {label="Зона доступности B";color="#b6cee6";authB [label="Pod Auth B"];courseB [label="Pod Course B"];}
+  pay [label="Payment"]; notify [label="Notification"]; registry [label="Service Registry"];
+  db [label="PostgreSQL + PV",shape=cylinder]; redis [label="Redis",shape=cylinder]; vpn [label="VPN Gateway",fillcolor="#fff3df"];
+  lb -> gw;
+  gw -> {authA courseA authB courseB pay registry} [label="8080"];
+  {authA courseA authB courseB} -> db [label="5432"];
+  {authA authB} -> redis [label="6379"];
+  pay -> notify [label="событие"];
+  {courseA courseB} -> vpn [color="#a66c27"];
+ }
+ subgraph cluster_dc { label="Локальный ЦОД";color="#dfab6c";style=rounded;fw [label="Firewall",fillcolor="#fff3df"];archive [label="SFTP-архив",fillcolor="#fff3df",shape=cylinder];fw -> archive [label="TCP 22",color="#a66c27"]; }
+ client -> lb [label="HTTPS 443"];
+ pay -> stripe [label="HTTPS 443",color="#358052"]; notify -> sendgrid [label="HTTPS 443",color="#358052"];
+ vpn -> fw [label="IPsec VPN",color="#a66c27",penwidth=2];
+}

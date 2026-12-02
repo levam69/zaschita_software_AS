@@ -1,0 +1,28 @@
+digraph UseCases {
+  graph [rankdir=LR, bgcolor="#ffffff", pad=.25, nodesep=.25, ranksep=.62, fontname="DejaVu Sans"];
+  node [fontname="DejaVu Sans", fontsize=11, color="#34587d", style=filled, fillcolor="#edf5ff"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#48617a", arrowhead=none];
+  node [shape=box, fillcolor="#e8f4ec"];
+  student [label="Студент"]; teacher [label="Преподаватель"]; admin [label="Администратор"]; ops [label="Техспециалист"];
+  stripe [label="Stripe"]; sendgrid [label="SendGrid"];
+  {rank=same; student; teacher; admin; ops}
+  {rank=same; stripe; sendgrid}
+  subgraph cluster_system {
+    label="Платформа EduCloud"; color="#92b1d1"; style=rounded;
+    node [shape=ellipse, fillcolor="#edf5ff"];
+    login [label="Войти"]; browse [label="Просмотреть курсы"]; pay [label="Оплатить курс"];
+    download [label="Скачать материалы"]; archive [label="Открыть архив"];
+    upload [label="Загрузить материал"]; update [label="Обновить курс"]; stats [label="Посмотреть статистику"];
+    users [label="Управлять пользователями"]; payments [label="Управлять платежами"];
+    logs [label="Проверять логи и метрики"]; restart [label="Перезапустить сервис"];
+    discount [label="Применить промокод", fillcolor="#f5ecff"];
+    notify [label="Получить подтверждение"];
+    discount -> pay [label="«extend»\n[есть промокод]", style=dashed, arrowhead=open, color="#744ea3"];
+  }
+  student -> {login browse pay download archive notify};
+  teacher -> {login upload update stats};
+  admin -> {login users payments};
+  ops -> {login logs restart};
+  pay -> stripe;
+  notify -> sendgrid;
+}
