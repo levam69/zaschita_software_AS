@@ -1,10 +1,14 @@
+import logging
+import os
 from itertools import count
 from typing import Annotated
 
+import httpx
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, EmailStr, Field
 
 app = FastAPI(title="User Service")
+logger = logging.getLogger(__name__)
 ids = count(1)
 
 
@@ -31,6 +35,20 @@ def find_user(user_id: int) -> User:
 async def create_user(data: UserData) -> User:
     user = User(id=next(ids), **data.model_dump())
     users[user.id] = user
+    url = os.getenv("NOTIFICATION_URL", "http://127.0.0.1:8001/notify/")
+    try:
+        async with httpx.AsyncClient(timeout=5, trust_env=False) as client:
+            response = await client.post(
+                url,
+                json={
+                    "user_id": user.id,
+                    "email": user.email,
+                    "message": f"Welcome, {user.name}!",
+                },
+            )
+            response.raise_for_status()
+    except httpx.HTTPError:
+        logger.warning("Notification failed for user %s", user.id)
     return user
 
 
