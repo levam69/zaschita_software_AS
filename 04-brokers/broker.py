@@ -3,15 +3,37 @@ import json
 import os
 from contextlib import asynccontextmanager
 
+from aio_pika import DeliveryMode, Message, connect_robust
 from aiokafka import AIOKafkaConsumer, AIOKafkaProducer
 
 TOPICS = ("orders", "notifications", "errors")
 KAFKA = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9093")
-BACKEND = "kafka"
+RABBIT = os.getenv("RABBITMQ_URL", "amqp://lab:lab-local-only@127.0.0.1/")
+BACKEND = os.getenv("BROKER", "kafka")
+
+if BACKEND not in {"kafka", "rabbitmq"}:
+    raise ValueError("BROKER must be kafka or rabbitmq")
 
 
 @asynccontextmanager
 async def producer():
+    if BACKEND == "rabbitmq":
+        async with await connect_robust(RABBIT) as connection:
+            channel = await connection.channel()
+            for topic in TOPICS:
+                await channel.declare_queue(topic, durable=True)
+
+            async def publish(topic, payload):
+                body = json.dumps(payload).encode()
+                await channel.default_exchange.publish(
+                    Message(body, delivery_mode=DeliveryMode.PERSISTENT),
+                    routing_key=topic,
+                    mandatory=True,
+                )
+
+            yield publish
+        return
+
     client = AIOKafkaProducer(bootstrap_servers=KAFKA, enable_idempotence=True)
     try:
         await client.start()
@@ -26,6 +48,21 @@ async def producer():
 
 @asynccontextmanager
 async def consume(process):
+    if BACKEND == "rabbitmq":
+        async with await connect_robust(RABBIT) as connection:
+            channel = await connection.channel()
+            await channel.set_qos(prefetch_count=16)
+            for topic in TOPICS:
+                queue = await channel.declare_queue(topic, durable=True)
+
+                async def receive(message, topic=topic):
+                    async with message.process(requeue=True):
+                        await process(topic, json.loads(message.body))
+
+                await queue.consume(receive)
+            yield
+        return
+
     client = AIOKafkaConsumer(
         *TOPICS,
         bootstrap_servers=KAFKA,

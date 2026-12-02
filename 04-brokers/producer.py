@@ -2,6 +2,7 @@ import asyncio
 import logging
 from contextlib import asynccontextmanager
 
+from aio_pika.exceptions import AMQPException
 from aiokafka.errors import KafkaError
 from broker import BACKEND, producer
 from fastapi import FastAPI, HTTPException
@@ -38,7 +39,7 @@ app = FastAPI(title="Producer Service", lifespan=lifespan)
 async def send(topic, payload, description):
     try:
         await asyncio.wait_for(app.state.publish(topic, payload.model_dump()), 5)
-    except (KafkaError, OSError, asyncio.TimeoutError) as exc:
+    except (KafkaError, AMQPException, OSError, asyncio.TimeoutError) as exc:
         logging.getLogger(__name__).warning("Publish failed: %s", exc)
         raise HTTPException(503, "Broker unavailable or publish timed out") from exc
     return {"status": "success", "message": f"{description} sent to {BACKEND}"}

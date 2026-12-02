@@ -51,3 +51,10 @@ services:
         condition: service_healthy
     ports: ["127.0.0.1:9093:9093"]
     volumes: ["./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro"]
+  rabbitmq:
+    image: rabbitmq:4-management
+    profiles: [rabbit]
+    ports: ["127.0.0.1:5672:5672", "127.0.0.1:15672:15672"]
+    environment:
+      RABBITMQ_DEFAULT_USER: lab
+      RABBITMQ_DEFAULT_PASS: lab-local-only
