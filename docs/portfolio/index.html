@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Вадим Моргунов. Архитектура виртуальной инфраструктуры, облачные миграции, colocation и транспортные сети.">
-  <meta name="theme-color" content="#101714">
+  <meta name="theme-color" content="#080c15">
+  <script src="motion.js" defer></script>
   <title>Вадим Моргунов · Архитектор виртуальной инфраструктуры</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
+  <div class="reading-progress" aria-hidden="true"></div>
   <a class="skip" href="#main">К содержанию</a>
   <header class="mast wrap">
     <a class="wordmark" href="#main"><span aria-hidden="true">VM</span> Вадим Моргунов</a>
@@ -19,31 +21,45 @@
     <a class="mast-contact" href="#contacts">Контакты</a>
   </header>
   <main id="main">
-    <section class="hero wrap" aria-labelledby="job-title">
-      <div>
-        <p class="label">Краснодар · Архитектор виртуальной инфраструктуры</p>
-        <h1 id="job-title">Вадим<br>Моргунов<span>.</span></h1>
-        <p class="intro">Проектирую виртуальную инфраструктуру под задачи заказчиков и сопровождаю миграции в публичное облако.</p>
-        <div class="actions"><a class="button" href="#experience">Опыт работы</a><a class="plain" href="#projects">Учебные проекты</a></div>
+    <section class="hero" aria-labelledby="job-title">
+      <div class="hero-scenes" aria-hidden="true">
+        <img src="images/bg01.webp" alt="" class="scene is-current" fetchpriority="high" width="1750" height="820">
+        <img src="images/bg02.webp" alt="" class="scene" decoding="async" width="1750" height="820">
+        <img src="images/bg03.webp" alt="" class="scene" decoding="async" width="1750" height="820">
       </div>
-      <figure class="topology" aria-labelledby="topology-title">
-        <figcaption id="topology-title">Как я проектирую инфраструктуру</figcaption>
-        <ol>
-          <li><span>01</span><div><strong>Уточняю требования</strong><small>Фиксирую нагрузки, связность и ограничения</small></div></li>
-          <li><span>02</span><div><strong>Готовлю архитектуру</strong><small>Согласую виртуальную среду и сетевой доступ</small></div></li>
-          <li><span>03</span><div><strong>Сопровождаю миграцию</strong><small>Планирую этапы и учитываю риск простоя</small></div></li>
-        </ol>
-      </figure>
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <p class="label">Вадим Моргунов · Краснодар</p>
+          <h1 id="job-title">Архитектор<br>виртуальной<br><em>инфраструктуры.</em></h1>
+          <p class="intro">Проектирую виртуальные среды под задачи заказчиков и сопровождаю миграции в публичное облако.</p>
+          <div class="actions"><a class="button" href="#experience">Опыт работы</a><a class="plain" href="#projects">Учебные проекты</a></div>
+        </div>
+        <div class="hero-graphic" aria-hidden="true">
+          <div class="orbit orbit-wide"></div><div class="orbit orbit-mid"></div><div class="orbit orbit-close"></div>
+          <div class="core"><span></span><i></i><b></b></div>
+          <span class="point point-one"></span><span class="point point-two"></span><span class="point point-three"></span>
+          <span class="node node-cloud">Облако</span><span class="node node-network">Связность</span><span class="node node-workload">Нагрузка</span>
+        </div>
+        <button class="motion-control" type="button" hidden>Остановить фон</button>
+      </div>
+    </section>
+    <section class="process wrap" aria-labelledby="process-title" data-reveal>
+      <div><p class="label">Подход</p><h2 id="process-title">От требований до миграции</h2></div>
+      <ol>
+        <li><span>01</span><div><strong>Уточняю требования</strong><small>Нагрузки, связность и ограничения</small></div></li>
+        <li><span>02</span><div><strong>Готовлю архитектуру</strong><small>Виртуальная среда и сетевой доступ</small></div></li>
+        <li><span>03</span><div><strong>Сопровождаю миграцию</strong><small>Этапы работ и оценка риска простоя</small></div></li>
+      </ol>
     </section>
     <section id="experience" class="section wrap">
-      <div class="section-heading"><p class="label">Опыт</p><h2>От транспортной сети<br>к облачным проектам</h2></div>
+      <div class="section-heading" data-reveal><p class="label">Опыт</p><h2>От транспортной сети<br>к облачным проектам</h2></div>
       <div class="timeline">
-        <article class="job"><div><h3>Ростелеком</h3><p class="date">Октябрь 2026 — настоящее время</p></div><div>
+        <article class="job" data-reveal><div><h3>Ростелеком</h3><p class="date">Октябрь 2026 — настоящее время</p></div><div>
           <h4>Technical Account Manager</h4>
           <p>Проектирую виртуальную инфраструктуру под задачи клиентов. Сопровождаю миграции в публичное облако, colocation и настройку L2/L3 VPN вместе с сетевой командой.</p>
           <p>Перевожу требования заказчиков в технические задания и организую PoC и технический онбординг.</p>
         </div></article>
-        <article class="job"><div><h3>МТС</h3><p class="date">Декабрь 2025 — октябрь 2026</p></div><div>
+        <article class="job" data-reveal><div><h3>МТС</h3><p class="date">Декабрь 2025 — октябрь 2026</p></div><div>
           <h4>Старший инженер контроля сервисов транспортной сети</h4>
           <p>Следил за доступностью сервисов, локализовал инциденты на участках РРЛ, MBH и SDH и передавал результаты диагностики командам эксплуатации.</p>
           <p>Координировал эскалации, отслеживал SLA и готовил отчётность по инцидентам.</p>
@@ -51,16 +67,16 @@
       </div>
     </section>
     <section id="projects" class="section wrap">
-      <div class="section-heading"><p class="label">Учебные проекты</p><h2>Работы с открытым кодом</h2></div>
-      <div class="project-grid">
+      <div class="section-heading" data-reveal><p class="label">Учебные проекты</p><h2>Работы с открытым кодом</h2></div>
+      <div class="project-grid" data-reveal>
         <article><span class="tag">Kafka · HAProxy · RabbitMQ</span><h3>Доставка сообщений</h3><p>Два маршрута публикации событий, FastAPI Producer и Consumer, параллельная обработка и сценарий сравнения задержек.</p><a href="https://github.com/levam69/zaschita_software_AS/tree/main/04-brokers">Код и отчёт</a></article>
         <article><span class="tag">FastAPI · JWT · Postman</span><h3>Сервис пользователей</h3><p>REST API, отдельный сервис уведомлений и обработка ошибок внешнего API. Основные сценарии собраны в коллекции Postman.</p><a href="https://github.com/levam69/zaschita_software_AS/tree/main/03-fastapi">Код и отчёт</a></article>
         <article><span class="tag">pytest · GitHub Actions</span><h3>Проверки качества API</h3><p>Изолированные тесты операций с товарами, проверки стиля и pre-commit. Локально прошли 9 тестов.</p><a href="https://github.com/levam69/zaschita_software_AS/tree/main/05-qa">Код и результаты</a></article>
       </div>
     </section>
     <section id="skills" class="section wrap">
-      <div class="section-heading"><p class="label">Навыки</p><h2>Технологии и обучение</h2></div>
-      <dl class="skills">
+      <div class="section-heading" data-reveal><p class="label">Навыки</p><h2>Технологии и обучение</h2></div>
+      <dl class="skills" data-reveal>
         <div><dt>Виртуальная инфраструктура</dt><dd>Публичное облако, миграции, colocation, PoC, технические задания</dd></div>
         <div><dt>Сети</dt><dd>TCP/IP, OSI, VLAN, L2/L3, VPN, РРЛ, MBH, SDH</dd></div>
         <div><dt>Оборудование и диагностика</dt><dd>Cisco, Huawei, Ericsson, Wireshark, Zabbix, Linux</dd></div>
@@ -68,11 +84,11 @@
         <div><dt>Образование</dt><dd>Информационная безопасность, КубГТУ. Бакалавриат, 2025. Магистратура, ожидаемый выпуск в 2027 г. Английский B2.</dd></div>
       </dl>
     </section>
-    <section id="contacts" class="section wrap contact">
+    <section id="contacts" class="section wrap contact" data-reveal>
       <div><p class="label">Контакты</p><h2>Обсудим задачи инфраструктуры</h2></div>
       <div class="actions"><a class="button" href="https://t.me/levam94">Написать в Telegram</a><a class="plain" href="https://github.com/levam69">GitHub</a></div>
     </section>
   </main>
-  <footer class="wrap"><span>Вадим Моргунов</span><a href="#main">К началу</a></footer>
+  <footer class="wrap"><span>Вадим Моргунов · На основе <a href="https://html5up.net/eventually">Eventually / HTML5 UP</a></span><a href="#main">К началу</a></footer>
 </body>
 </html>
