@@ -110,3 +110,5 @@ td code { overflow-wrap: anywhere; }
   .routes > div { grid-template-columns: 1fr; }
   th, td { padding-inline: .35rem; }
 }
+
+.deck-authors { margin-top: -1rem; margin-bottom: 1.4rem; font-size: 1rem; }
